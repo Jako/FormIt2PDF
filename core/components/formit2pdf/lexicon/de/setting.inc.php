@@ -16,7 +16,7 @@ $_lang['setting_formit2pdf.customFonts_desc'] = 'JSON-kodiertes Objekt mit benut
 $_lang['setting_formit2pdf.customFontsFolder'] = 'Ordner für benutzerdefinierte Schriftarten';
 $_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Pfad zum Ordner mit den benutzerdefinierten Schriftarten. Wenn der Pfad nicht festgelegt oder verfügbar ist, wird "formit2pdf.customFonts" nicht verwendet. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Einstellung verwendet werden.';
 $_lang['setting_formit2pdf.debug'] = 'Debug';
-$_lang['setting_formit2pdf.debug_desc'] = 'Debug-Informationen im MODX Fehlerprotokoll ausgeben.';
+$_lang['setting_formit2pdf.debug_desc'] = 'Wenn aktiviert, gibt eine Formular-Übermittlung mit dem Request-Parameter mode=html oder mode=css das geparste Template aus, statt das Formular zu versenden. Nicht auf einer Live-Website aktivieren.';
 $_lang['setting_formit2pdf.defaultFont'] = 'PDF-Standardschriftart';
 $_lang['setting_formit2pdf.defaultFont_desc'] = 'Standardschriftart der generierten PDF-Datei.';
 $_lang['setting_formit2pdf.defaultFontSize'] = 'PDF-Standard-Schriftgröße';
@@ -40,7 +40,7 @@ $_lang['setting_formit2pdf.mode_desc'] = 'Mögliche Werte finden Sie auf den Sei
 $_lang['setting_formit2pdf.mPDFMethods'] = 'mPDF-Methoden';
 $_lang['setting_formit2pdf.mPDFMethods_desc'] = 'JSON-kodiertes Array von aufrufbaren mPDF-Methodennamen.';
 $_lang['setting_formit2pdf.orientation'] = 'PDF-Ausrichtung';
-$_lang['setting_formit2pdf.orientation_desc'] = 'Wenn Sie die Ausrichtung einer "benannten" PDF-Seitengröße ändern möchten, müssen Sie -L an den String für die PDF-Seitengröße anhängen (z. B. A4-L).';
+$_lang['setting_formit2pdf.orientation_desc'] = 'PDF-Seitenausrichtung: P (Hochformat) oder L (Querformat). Ein Suffix -P oder -L der Seitengröße (z. B. A4-L) überschreibt diesen Wert.';
 $_lang['setting_formit2pdf.ownerPassword'] = 'PDF-Eigentümer-Passwort';
 $_lang['setting_formit2pdf.ownerPassword_desc'] = 'Kennwort für den vollen Zugriff und für die Berechtigungen der generierten PDF-Datei.';
 $_lang['setting_formit2pdf.permissions'] = 'PDF-Berechtigungen';

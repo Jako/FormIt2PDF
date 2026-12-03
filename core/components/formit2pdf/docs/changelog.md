@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix the pdfCreator property and the author and creator system settings being ignored
 - Fix custom fonts not being loaded from the custom fonts folder
 - Fix arguments of mPDF methods not being read from snippet properties
+- Fix the descriptions of the debug setting, the orientation and the multiSeparator default
+- Fix the download and GitHub links in the installation documentation
 
 ## [1.0.6] - 2026-05-20
 
@@ -38,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - New pdfStationery property for the FormIt2PDF hook
 
-## [1.0.2] - 2022-03-12
+## [1.0.2] - 2023-03-12
 
 ### Fixed
 

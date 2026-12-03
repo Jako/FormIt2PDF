@@ -16,7 +16,7 @@ $_lang['setting_formit2pdf.customFonts_desc'] = 'JSON-encoded object of custom f
 $_lang['setting_formit2pdf.customFontsFolder'] = 'Custom Fonts Folder';
 $_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Path to the custom fonts folder. If the path is not set or available, `formit2pdf.customFonts` is not used. The {core_path}, {base_path} and {assets_path} placeholders can be used in this setting.';
 $_lang['setting_formit2pdf.debug'] = 'Debug';
-$_lang['setting_formit2pdf.debug_desc'] = 'Log debug information in the MODX error log.';
+$_lang['setting_formit2pdf.debug_desc'] = 'If enabled, a form submission with the request parameter mode=html or mode=css outputs the parsed template instead of sending the form. Do not enable this on a live site.';
 $_lang['setting_formit2pdf.defaultFont'] = 'PDF default font';
 $_lang['setting_formit2pdf.defaultFont_desc'] = 'Default font of the generated PDF.';
 $_lang['setting_formit2pdf.defaultFontSize'] = 'PDF default font size';
@@ -40,7 +40,7 @@ $_lang['setting_formit2pdf.mode_desc'] = 'See <a href="https://mpdf.github.io/re
 $_lang['setting_formit2pdf.mPDFMethods'] = 'mPDF Methods';
 $_lang['setting_formit2pdf.mPDFMethods_desc'] = 'JSON-encoded array of callable mPDF method names.';
 $_lang['setting_formit2pdf.orientation'] = 'PDF Orientation';
-$_lang['setting_formit2pdf.orientation_desc'] = 'If you want to change the orientation of a "named" PDF page size you have to append -L to the PDF page size string (i.e. A4-L).';
+$_lang['setting_formit2pdf.orientation_desc'] = 'PDF page orientation: P (portrait) or L (landscape). A -P or -L suffix of the page size (i.e. A4-L) overrides this value.';
 $_lang['setting_formit2pdf.ownerPassword'] = 'PDF Owner Password';
 $_lang['setting_formit2pdf.ownerPassword_desc'] = 'Password for full access and permissions to the generated PDF.';
 $_lang['setting_formit2pdf.permissions'] = 'PDF Permissions';
