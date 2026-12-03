@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Don't log the suppressed open_basedir warnings of Composer during the installation
+- Fix the pdfCreator property and the author and creator system settings being ignored
+- Fix custom fonts not being loaded from the custom fonts folder
+- Fix arguments of mPDF methods not being read from snippet properties
 
 ## [1.0.6] - 2026-05-20
 

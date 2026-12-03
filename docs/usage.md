@@ -40,6 +40,15 @@ the value of the according system setting in the `formit2pdf` namespace.
 | pdfTitle             | Title of the PDF file                                                                                                                                                                                                                                                                                                | -                  |
 | pdfUserPassword      | Password required to open the generated PDF                                                                                                                                                                                                                                                                          | -                  |
 
+The arguments of each method listed in pdfMPDFMethods are set with a property
+named `pdf` followed by the method name. The value is a JSON encoded array of
+the method arguments:
+
+```
+&pdfMPDFMethods=`["SetHTMLFooter"]`
+&pdfSetHTMLFooter=`["Page {PAGENO}"]`
+```
+
 ### System Settings
 
 If you use the FormIt hook multiple on the website, it is easier to set the

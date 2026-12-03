@@ -125,6 +125,8 @@ class FormIt2PDF
             'customFontsFolder' => $this->translatePath($this->modx->getOption($this->namespace . '.customFontsFolder', [], '{core_path}components/customfonts/')),
             'textTpl' => $this->modx->getOption($this->namespace . '.textTpl', [], 'tplFormIt2PDFText'),
             'styleTpl' => $this->modx->getOption($this->namespace . '.styleTpl', [], 'tplFormIt2PDFStyle'),
+            'author' => $this->modx->getOption($this->namespace . '.author', [], ''),
+            'creator' => $this->modx->getOption($this->namespace . '.creator', [], ''),
             'userPassword' => $this->modx->getOption($this->namespace . '.userPassword', [], ''),
             'ownerPassword' => $this->modx->getOption($this->namespace . '.ownerPassword', [], ''),
             'permissions' => $this->modx->getOption($this->namespace . '.permissions', [], ''),
@@ -247,7 +249,8 @@ class FormIt2PDF
                 'mgh' => intval($this->getOption('mgh', $pdfOptions, 10)),
                 'mgf' => intval($this->getOption('mgf', $pdfOptions, 10)),
                 'orientation' => $this->getOption('orientation', $pdfOptions, 'P'),
-                'customFonts' => $this->getOption('customFonts', $pdfOptions, '[]')
+                'customFonts' => $this->getOption('customFonts', $pdfOptions, '[]'),
+                'customFontsFolder' => $this->getOption('customFontsFolder', $pdfOptions)
             ]);
 
             // Use a PDF file as a stationery

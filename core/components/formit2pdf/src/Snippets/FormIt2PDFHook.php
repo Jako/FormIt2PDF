@@ -38,7 +38,8 @@ class FormIt2PDFHook extends Hook
             'textTpl' => $this->formit2pdf->getOption('textTpl'),
             'styleTpl' => $this->formit2pdf->getOption('styleTpl'),
             'title' => $this->modx->getOption('site_name'),
-            'author' => $this->modx->getOption('site_name'),
+            'author' => $this->formit2pdf->getOption('author') ?: $this->modx->getOption('site_name'),
+            'creator' => $this->formit2pdf->getOption('creator') ?: $this->modx->getOption('site_url') . ' powered by ' . $this->modx->lexicon('formit2pdf') . '/mPDF',
             'userPassword' => $this->formit2pdf->getOption('userPassword'),
             'ownerPassword' => $this->formit2pdf->getOption('ownerPassword'),
             'permissions' => $this->formit2pdf->getOption('permissions'),
@@ -81,6 +82,15 @@ class FormIt2PDFHook extends Hook
             'stationery' => $this->formit2pdf->translatePath($this->getProperty('stationery')),
             'mPDFMethods' => $this->getProperty('mPDFMethods'),
         ];
+
+        // Add the arguments of the additional mPDF methods, i.e. pdfSetHTMLFooter
+        $mpdfMethods = json_decode((string)$this->getProperty('mPDFMethods'), true);
+        foreach (is_array($mpdfMethods) ? $mpdfMethods : [] as $method) {
+            $value = $this->getProperty('pdf' . $method);
+            if ($value !== null) {
+                $pdfOptions[$method] = $value;
+            }
+        }
 
         $values = $this->hook->getValues();
         $formfields = [];

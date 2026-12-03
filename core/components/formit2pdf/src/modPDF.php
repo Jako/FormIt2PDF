@@ -9,6 +9,8 @@
 namespace TreehillStudio\FormIt2PDF;
 
 use modX;
+use Mpdf\Config\ConfigVariables;
+use Mpdf\Config\FontVariables;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use xPDO;
@@ -85,7 +87,7 @@ class modPDF extends Mpdf
             'pdfUrl' => $pdfUrl
         ], $options);
 
-        parent::__construct([
+        $config = [
             'mode' => $this->getOption('mode', $options, ''),
             'format' => $this->getOption('format', $options, 'A4'),
             'default_font_size' => (int)$this->getOption('defaultFontSize', $options, ''),
@@ -97,32 +99,27 @@ class modPDF extends Mpdf
             'margin_header' => (int)$this->getOption('mgh', $options, 9),
             'margin_footer' => (int)$this->getOption('mgf', $options, 9),
             'orientation' => $this->getOption('orientation', $options, 'P')
-        ]);
+        ];
 
         $customFonts = $this->getOption('customFonts', $options, '[]');
-        $customFonts = (!is_array($customFonts)) ? json_decode($customFonts, true) : $customFonts;
-
-        if (is_array($customFonts)) {
-            foreach ($customFonts as $f => $fs) {
-                $this->fontdata[$f] = $fs;
-                if (isset($fs['R']) && $fs['R']) {
-                    $this->available_unifonts[] = $f;
-                }
-                if (isset($fs['B']) && $fs['B']) {
-                    $this->available_unifonts[] = $f . 'B';
-                }
-                if (isset($fs['I']) && $fs['I']) {
-                    $this->available_unifonts[] = $f . 'I';
-                }
-                if (isset($fs['BI']) && $fs['BI']) {
-                    $this->available_unifonts[] = $f . 'BI';
-                }
+        if (is_string($customFonts) && $customFonts !== '') {
+            $customFonts = json_decode($customFonts, true);
+            if (!is_array($customFonts)) {
+                $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'customFonts does not contain a JSON encoded array.', '', 'modPDF');
             }
-        } elseif ($this->getOption('customFonts', $options, '') != '') {
-            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'customFonts does not contain a JSON encoded array.', '', 'modPDF');
         }
 
-        $this->default_available_fonts = $this->available_unifonts;
+        $customFontsFolder = (string)$this->getOption('customFontsFolder', $options, '');
+
+        // The custom fonts have to be known by mPDF during construction
+        if (is_array($customFonts) && $customFonts && $customFontsFolder !== '' && is_dir($customFontsFolder)) {
+            $configDefaults = (new ConfigVariables())->getDefaults();
+            $fontDefaults = (new FontVariables())->getDefaults();
+            $config['fontDir'] = array_merge($configDefaults['fontDir'], [$customFontsFolder]);
+            $config['fontdata'] = $customFonts + $fontDefaults['fontdata'];
+        }
+
+        parent::__construct($config);
     }
 
     /**
