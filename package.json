@@ -4,7 +4,7 @@
   "description": "FormIt hook for sending form submissions as PDF attachment",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "phpversion": "7.4",
   "modxversion": "2.8",
   "startYear": "2022",
