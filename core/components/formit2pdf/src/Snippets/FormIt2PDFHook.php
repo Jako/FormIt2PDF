@@ -92,12 +92,15 @@ class FormIt2PDFHook extends Hook
             }
         }
 
-        $values = $this->hook->getValues();
+        $values = [];
         $formfields = [];
-        foreach ($values as $key => &$value) {
+        foreach ($this->hook->getValues() as $key => $value) {
             if (is_array($value)) {
-                $value = implode($this->getProperty('multiSeparator'), $value);
+                $value = $this->joinValues($value);
             }
+            $key = $this->encodeTags($key);
+            $value = $this->encodeTags($value);
+            $values[$key] = $value;
             $formfields[] = $key . ': ' . $value . "\n";
         }
         $formfields = implode("\n", $formfields);
@@ -116,5 +119,39 @@ class FormIt2PDFHook extends Hook
         }
 
         return true;
+    }
+
+    /**
+     * Join an array value to a string. Uploaded files are reduced to their names.
+     *
+     * @param array $value
+     * @return string
+     */
+    protected function joinValues(array $value)
+    {
+        if (isset($value['tmp_name'])) {
+            $value = array_map(function ($name) {
+                return htmlspecialchars((string)$name, ENT_QUOTES, 'UTF-8');
+            }, array_filter((array)($value['name'] ?? [])));
+        }
+        $result = [];
+        foreach ($value as $item) {
+            $item = is_array($item) ? $this->joinValues($item) : (string)$item;
+            if ($item !== '') {
+                $result[] = $item;
+            }
+        }
+        return implode($this->getProperty('multiSeparator'), $result);
+    }
+
+    /**
+     * Encode square brackets, so that submitted values are not parsed as MODX tags.
+     *
+     * @param mixed $value
+     * @return mixed
+     */
+    protected function encodeTags($value)
+    {
+        return is_string($value) ? str_replace(['[', ']'], ['&#91;', '&#93;'], $value) : $value;
     }
 }
