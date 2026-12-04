@@ -16,7 +16,7 @@ $_lang['setting_formit2pdf.customFonts_desc'] = 'JSON-kodiertes Objekt mit benut
 $_lang['setting_formit2pdf.customFontsFolder'] = 'Ordner für benutzerdefinierte Schriftarten';
 $_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Pfad zum Ordner mit den benutzerdefinierten Schriftarten. Wenn der Pfad nicht festgelegt oder verfügbar ist, wird "formit2pdf.customFonts" nicht verwendet. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Einstellung verwendet werden.';
 $_lang['setting_formit2pdf.debug'] = 'Debug';
-$_lang['setting_formit2pdf.debug_desc'] = 'Wenn aktiviert, gibt eine Formular-Übermittlung mit dem Request-Parameter mode=html oder mode=css das geparste Template aus, statt das Formular zu versenden. Nicht auf einer Live-Website aktivieren.';
+$_lang['setting_formit2pdf.debug_desc'] = 'Wenn aktiviert, gibt eine Formular-Übermittlung mit dem Request-Parameter mode=html oder mode=css das geparste Template aus, statt das Formular zu versenden, wenn die Anfrage von einem angemeldeten Manager-Benutzer kommt.';
 $_lang['setting_formit2pdf.defaultFont'] = 'PDF-Standardschriftart';
 $_lang['setting_formit2pdf.defaultFont_desc'] = 'Standardschriftart der generierten PDF-Datei.';
 $_lang['setting_formit2pdf.defaultFontSize'] = 'PDF-Standard-Schriftgröße';

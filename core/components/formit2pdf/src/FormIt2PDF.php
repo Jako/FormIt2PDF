@@ -216,12 +216,13 @@ class FormIt2PDF
         $styleTpl = $this->getOption('styleTpl', $pdfOptions, 'tplCSS');
 
         // Parse template chunks
-        $placeholder['tplPath'] = $this->getOption('assets_path');
+        $placeholder['tplPath'] = $this->getOption('assetsPath');
         $html = $this->parse->getChunk($pdfTpl, $placeholder);
         $css = $this->parse->getChunk($styleTpl, $placeholder);
         unset($placeholder);
 
-        if ($this->getOption('debug')) {
+        // Only expose the raw template output to a logged in manager user, never to a site visitor
+        if ($this->getOption('debug') && $this->modx->user && $this->modx->user->hasSessionContext('mgr')) {
             $mode = $this->modx->getOption('mode', $_REQUEST, '');
             switch ($mode) {
                 case 'html':

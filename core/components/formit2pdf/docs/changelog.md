@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix the descriptions of the debug setting, the orientation and the multiSeparator default
 - Fix the download and GitHub links in the installation documentation
 - Improve the handling of submitted values and uploaded files
+- Fix @FILE bound templates being looked up in the wrong folder
+- Restrict the debug output to logged in manager users
 
 ## [1.0.6] - 2026-05-20
 

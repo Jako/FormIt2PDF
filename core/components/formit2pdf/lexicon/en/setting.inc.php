@@ -16,7 +16,7 @@ $_lang['setting_formit2pdf.customFonts_desc'] = 'JSON-encoded object of custom f
 $_lang['setting_formit2pdf.customFontsFolder'] = 'Custom Fonts Folder';
 $_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Path to the custom fonts folder. If the path is not set or available, `formit2pdf.customFonts` is not used. The {core_path}, {base_path} and {assets_path} placeholders can be used in this setting.';
 $_lang['setting_formit2pdf.debug'] = 'Debug';
-$_lang['setting_formit2pdf.debug_desc'] = 'If enabled, a form submission with the request parameter mode=html or mode=css outputs the parsed template instead of sending the form. Do not enable this on a live site.';
+$_lang['setting_formit2pdf.debug_desc'] = 'If enabled, a form submission with the request parameter mode=html or mode=css outputs the parsed template instead of sending the form, when the request comes from a logged in manager user.';
 $_lang['setting_formit2pdf.defaultFont'] = 'PDF default font';
 $_lang['setting_formit2pdf.defaultFont_desc'] = 'Default font of the generated PDF.';
 $_lang['setting_formit2pdf.defaultFontSize'] = 'PDF default font size';
