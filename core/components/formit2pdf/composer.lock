@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "29fa7e01950315151f3fa13f604f615a",
+    "content-hash": "d520ade4f7e52afc0a269eefd1e6b25b",
     "packages": [
         {
             "name": "mpdf/mpdf",

@@ -5,32 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.7] - TBA
+## [1.0.7] - 2026-12-19
 
 ### Security
 
-- Escape the submitted form values in the default tplFormIt2PDFText chunk, so that submitted HTML is not rendered in the PDF. Custom text chunks need the `:escape` output filter for their placeholders, too
+- Escape the form values in the default text chunk
+- Restrict the debug output to logged in manager users
 
 ### Added
 
-- Add debug messages to the MODX log, if the pdfDebug property or the debug system setting is enabled
-- Add the multiSeparator system setting, that is the default of the pdfMultiSeparator property
-
-### Changed
-
-- Only pass the default snippet properties and the set snippet parameters to the hooks
+- Add debug messages to the MODX log (pdfDebug property)
+- Add the multiSeparator system setting
 
 ### Fixed
 
-- Don't log the suppressed open_basedir warnings of Composer during the installation
-- Fix the pdfCreator property and the author and creator system settings being ignored
+- Fix the pdfCreator property and the author and creator settings being ignored
 - Fix custom fonts not being loaded from the custom fonts folder
 - Fix arguments of mPDF methods not being read from snippet properties
-- Fix the descriptions of the debug setting, the orientation and the multiSeparator default
-- Fix the download and GitHub links in the installation documentation
-- Improve the handling of submitted values and uploaded files
 - Fix @FILE bound templates being looked up in the wrong folder
-- Restrict the debug output to logged in manager users
+- Improve the handling of submitted values and uploaded files
+- Only pass the snippet properties that are set to the hooks
+- Fix the documentation and lexicon descriptions
 
 ## [1.0.6] - 2026-05-20
 
