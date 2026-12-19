@@ -3,7 +3,7 @@
   "lowCaseName": "formit2pdf",
   "description": "FormIt hook for sending form submissions as PDF attachment",
   "author": "Thomas Jakobi",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "package": {
     "elements": {
       "chunks": [
@@ -92,6 +92,10 @@
             },
             {
               "name": "pdfAuthor",
+              "value": ""
+            },
+            {
+              "name": "pdfDebug",
               "value": ""
             },
             {
@@ -221,6 +225,11 @@
         "key": "mPDFMethods",
         "area": "pdf",
         "value": "[]"
+      },
+      {
+        "key": "multiSeparator",
+        "area": "pdf",
+        "value": ", "
       },
       {
         "key": "author",

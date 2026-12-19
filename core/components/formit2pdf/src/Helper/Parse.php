@@ -12,6 +12,7 @@ use modX;
 use RecursiveArrayIterator;
 use RecursiveIteratorIterator;
 use TreehillStudio\FormIt2PDF\FormIt2PDF;
+use xPDO;
 
 /**
  * Class Parse
@@ -51,11 +52,12 @@ class Parse
      * Parse constructor
      *
      * @param modX $modx A reference to the modX instance.
+     * @param FormIt2PDF $formit2pdf A reference to the FormIt2PDF instance.
      */
-    public function __construct(modX $modx)
+    public function __construct(modX $modx, FormIt2PDF $formit2pdf)
     {
         $this->modx =& $modx;
-        $this->formit2pdf =& $modx->formit2pdf;
+        $this->formit2pdf = $formit2pdf;
     }
 
     /**
@@ -88,6 +90,7 @@ class Parse
     public function getChunk($tpl, $properties = null)
     {
         if ($pdo = $this->getPdoTools()) {
+            $this->formit2pdf->debug('Parsing the template ' . $tpl . ' with pdoTools');
             $output = $pdo->getChunk($tpl, $properties ?? []);
         } else {
             $output = false;
@@ -145,6 +148,9 @@ class Parse
                 if (!array_key_exists($key, $this->_tplCache['@FILE'])) {
                     if (file_exists($key)) {
                         $content = file_get_contents($key);
+                        $this->formit2pdf->debug('@FILE template loaded: ' . $key);
+                    } else {
+                        $this->formit2pdf->debug('@FILE template not found: ' . $key, xPDO::LOG_LEVEL_WARN);
                     }
                     $this->_tplCache['@FILE'][$key] = $content;
                 } else {
@@ -175,6 +181,7 @@ class Parse
                         $this->_tplCache['@CHUNK'][$source] = $chunk->toArray('', true);
                     } else {
                         $this->_tplCache['@CHUNK'][$source] = false;
+                        $this->formit2pdf->debug('Chunk not found: ' . $source, xPDO::LOG_LEVEL_WARN);
                     }
                 } elseif (is_array($this->_tplCache['@CHUNK'][$source])) {
                     $chunk = $this->modx->newObject('modChunk');

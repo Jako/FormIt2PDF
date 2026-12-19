@@ -9,6 +9,7 @@
 namespace TreehillStudio\FormIt2PDF\Snippets;
 
 use modPHPMailer;
+use xPDO;
 
 class FormIt2PDFHook extends Hook
 {
@@ -38,7 +39,8 @@ class FormIt2PDFHook extends Hook
             'textTpl' => $this->formit2pdf->getOption('textTpl'),
             'styleTpl' => $this->formit2pdf->getOption('styleTpl'),
             'title' => $this->modx->getOption('site_name'),
-            'author' => $this->modx->getOption('site_name'),
+            'author' => $this->formit2pdf->getOption('author') ?: $this->modx->getOption('site_name'),
+            'creator' => $this->formit2pdf->getOption('creator') ?: $this->modx->getOption('site_url') . ' powered by ' . $this->modx->lexicon('formit2pdf') . '/mPDF',
             'userPassword' => $this->formit2pdf->getOption('userPassword'),
             'ownerPassword' => $this->formit2pdf->getOption('ownerPassword'),
             'permissions' => $this->formit2pdf->getOption('permissions'),
@@ -56,7 +58,10 @@ class FormIt2PDFHook extends Hook
      */
     public function execute()
     {
+        $this->formit2pdf->debugEnabled = (bool)$this->getProperty('debug');
+
         $pdfOptions = [
+            'debug' => $this->getProperty('debug'),
             'mode' => $this->getProperty('mode'),
             'format' => $this->getProperty('format'),
             'defaultFontSize' => $this->getProperty('defaultFontSize'),
@@ -82,29 +87,80 @@ class FormIt2PDFHook extends Hook
             'mPDFMethods' => $this->getProperty('mPDFMethods'),
         ];
 
-        $values = $this->hook->getValues();
-        $formfields = [];
-        foreach ($values as $key => &$value) {
-            if (is_array($value)) {
-                $value = implode($this->getProperty('multiSeparator'), $value);
+        // Add the arguments of the additional mPDF methods, i.e. pdfSetHTMLFooter
+        $mpdfMethods = json_decode((string)$this->getProperty('mPDFMethods'), true);
+        foreach (is_array($mpdfMethods) ? $mpdfMethods : [] as $method) {
+            $value = $this->getProperty('pdf' . $method);
+            if ($value !== null) {
+                $pdfOptions[$method] = $value;
             }
+        }
+
+        $this->formit2pdf->debug('Options: ' . $this->formit2pdf->debugOptions($pdfOptions));
+
+        $values = [];
+        $formfields = [];
+        foreach ($this->hook->getValues() as $key => $value) {
+            if (is_array($value)) {
+                $value = $this->joinValues($value);
+            }
+            $key = $this->encodeTags($key);
+            $value = $this->encodeTags($value);
+            $values[$key] = $value;
             $formfields[] = $key . ': ' . $value . "\n";
         }
         $formfields = implode("\n", $formfields);
+        $this->formit2pdf->debug('Form fields: ' . implode(', ', array_keys($values)) . ' (' . strlen($formfields) . ' bytes in formit2pdf.formfields)');
         $values['formit2pdf.formfields'] = $formfields;
         $this->hook->setValue('formit2pdf.formfields', $formfields);
 
         $result = $this->formit2pdf->createPDF($values, $pdfOptions);
 
         if ($result) {
+            $this->formit2pdf->debug('Attaching ' . $this->getProperty('filename') . ' (' . strlen($result) . ' bytes) to the mail');
             /** @var modPHPMailer $mail */
             $mail = $this->hook->modx->getService('mail', 'mail.modPHPMailer');
             $mail->mailer->AddStringAttachment($result, $this->getProperty('filename'));
         } else {
+            $this->formit2pdf->debug('The PDF could not be created.', xPDO::LOG_LEVEL_ERROR);
             $this->hook->addError('formit2pdf', $this->modx->lexicon('formit2pdf.error_create_pdf'));
             return false;
         }
 
         return true;
+    }
+
+    /**
+     * Join an array value to a string. Uploaded files are reduced to their names.
+     *
+     * @param array $value
+     * @return string
+     */
+    protected function joinValues(array $value)
+    {
+        if (isset($value['tmp_name'])) {
+            $value = array_map(function ($name) {
+                return htmlspecialchars((string)$name, ENT_QUOTES, 'UTF-8');
+            }, array_filter((array)($value['name'] ?? [])));
+        }
+        $result = [];
+        foreach ($value as $item) {
+            $item = is_array($item) ? $this->joinValues($item) : (string)$item;
+            if ($item !== '') {
+                $result[] = $item;
+            }
+        }
+        return implode($this->getProperty('multiSeparator'), $result);
+    }
+
+    /**
+     * Encode square brackets, so that submitted values are not parsed as MODX tags.
+     *
+     * @param mixed $value
+     * @return mixed
+     */
+    protected function encodeTags($value)
+    {
+        return is_string($value) ? str_replace(['[', ']'], ['&#91;', '&#93;'], $value) : $value;
     }
 }
