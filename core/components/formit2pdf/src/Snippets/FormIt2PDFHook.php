@@ -9,6 +9,7 @@
 namespace TreehillStudio\FormIt2PDF\Snippets;
 
 use modPHPMailer;
+use xPDO;
 
 class FormIt2PDFHook extends Hook
 {
@@ -57,7 +58,10 @@ class FormIt2PDFHook extends Hook
      */
     public function execute()
     {
+        $this->formit2pdf->debugEnabled = (bool)$this->getProperty('debug');
+
         $pdfOptions = [
+            'debug' => $this->getProperty('debug'),
             'mode' => $this->getProperty('mode'),
             'format' => $this->getProperty('format'),
             'defaultFontSize' => $this->getProperty('defaultFontSize'),
@@ -92,6 +96,8 @@ class FormIt2PDFHook extends Hook
             }
         }
 
+        $this->formit2pdf->debug('Options: ' . $this->formit2pdf->debugOptions($pdfOptions));
+
         $values = [];
         $formfields = [];
         foreach ($this->hook->getValues() as $key => $value) {
@@ -104,16 +110,19 @@ class FormIt2PDFHook extends Hook
             $formfields[] = $key . ': ' . $value . "\n";
         }
         $formfields = implode("\n", $formfields);
+        $this->formit2pdf->debug('Form fields: ' . implode(', ', array_keys($values)) . ' (' . strlen($formfields) . ' bytes in formit2pdf.formfields)');
         $values['formit2pdf.formfields'] = $formfields;
         $this->hook->setValue('formit2pdf.formfields', $formfields);
 
         $result = $this->formit2pdf->createPDF($values, $pdfOptions);
 
         if ($result) {
+            $this->formit2pdf->debug('Attaching ' . $this->getProperty('filename') . ' (' . strlen($result) . ' bytes) to the mail');
             /** @var modPHPMailer $mail */
             $mail = $this->hook->modx->getService('mail', 'mail.modPHPMailer');
             $mail->mailer->AddStringAttachment($result, $this->getProperty('filename'));
         } else {
+            $this->formit2pdf->debug('The PDF could not be created.', xPDO::LOG_LEVEL_ERROR);
             $this->hook->addError('formit2pdf', $this->modx->lexicon('formit2pdf.error_create_pdf'));
             return false;
         }

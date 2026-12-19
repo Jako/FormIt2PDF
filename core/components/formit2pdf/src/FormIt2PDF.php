@@ -62,6 +62,12 @@ class FormIt2PDF
     public $parse = null;
 
     /**
+     * If the debug logging is enabled
+     * @var bool $debugEnabled
+     */
+    public $debugEnabled = false;
+
+    /**
      * FormIt2PDF constructor
      *
      * @param modX $modx A reference to the modX instance.
@@ -135,7 +141,37 @@ class FormIt2PDF
             'stationery' => $this->translatePath($this->modx->getOption($this->namespace . '.stationery', [], '')),
         ]);
 
-        $this->parse = new Parse($this->modx);
+        $this->debugEnabled = (bool)$this->options['debug'];
+        $this->parse = new Parse($this->modx, $this);
+    }
+
+    /**
+     * Write a message to the MODX log, if the debug logging is enabled.
+     *
+     * @param string $message The message.
+     * @param int $level The log level.
+     */
+    public function debug($message, $level = xPDO::LOG_LEVEL_INFO)
+    {
+        if ($this->debugEnabled) {
+            $this->modx->log($level, $message, '', 'FormIt2PDF');
+        }
+    }
+
+    /**
+     * Get the options as a string for the debug log, without the passwords.
+     *
+     * @param array $options
+     * @return string
+     */
+    public function debugOptions($options)
+    {
+        foreach (['userPassword', 'ownerPassword'] as $key) {
+            if (!empty($options[$key])) {
+                $options[$key] = '***';
+            }
+        }
+        return json_encode($options, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
     }
 
     /**
@@ -200,7 +236,8 @@ class FormIt2PDF
             'mgf' => $this->getOption('mgf', $options),
             'orientation' => $this->getOption('orientation', $options),
             'customFonts' => $this->getOption('customFonts', $options),
-            'customFontsFolder' => $this->getOption('customFontsFolder', $options)
+            'customFontsFolder' => $this->getOption('customFontsFolder', $options),
+            'debug' => $this->debugEnabled
         ]);
     }
 
@@ -211,6 +248,8 @@ class FormIt2PDF
      */
     public function createPDF($placeholder, $pdfOptions)
     {
+        $this->debugEnabled = (bool)$this->getOption('debug', $pdfOptions);
+
         // Get options
         $pdfTpl = $this->getOption('pdfTpl', $pdfOptions, 'tplPDF');
         $styleTpl = $this->getOption('styleTpl', $pdfOptions, 'tplCSS');
@@ -219,6 +258,10 @@ class FormIt2PDF
         $placeholder['tplPath'] = $this->getOption('assetsPath');
         $html = $this->parse->getChunk($pdfTpl, $placeholder);
         $css = $this->parse->getChunk($styleTpl, $placeholder);
+        $this->debug('Templates: ' . $pdfTpl . ' (' . strlen((string)$html) . ' bytes), ' . $styleTpl . ' (' . strlen((string)$css) . ' bytes)');
+        if (!$html) {
+            $this->debug('The text template ' . $pdfTpl . ' is empty or was not found.', xPDO::LOG_LEVEL_WARN);
+        }
         unset($placeholder);
 
         // Only expose the raw template output to a logged in manager user, never to a site visitor
@@ -257,6 +300,7 @@ class FormIt2PDF
             // Use a PDF file as a stationery
             $stationery = $this->getOption('stationery', $pdfOptions, '');
             if ($stationery) {
+                $this->debug('Stationery: ' . $stationery . (is_file($stationery) ? '' : ' (file not found)'), is_file($stationery) ? xPDO::LOG_LEVEL_INFO : xPDO::LOG_LEVEL_WARN);
                 $this->pdf->SetDocTemplate($stationery, true);
             }
 
@@ -282,7 +326,12 @@ class FormIt2PDF
             foreach ($mpdfMethods as $methodName) {
                 $value = $this->getOption($methodName, $pdfOptions, '');
                 $value = (is_array($value)) ? $value : json_decode($value, true);
-                if ($value && method_exists($this->pdf, $methodName)) {
+                if (!method_exists($this->pdf, $methodName)) {
+                    $this->debug('mPDF method skipped, it does not exist: ' . $methodName, xPDO::LOG_LEVEL_WARN);
+                } elseif (!$value) {
+                    $this->debug('mPDF method skipped, the pdf' . $methodName . ' property is not a JSON encoded array of arguments: ' . $methodName, xPDO::LOG_LEVEL_WARN);
+                } else {
+                    $this->debug('mPDF method called: ' . $methodName);
                     call_user_func_array([$this->pdf, $methodName], $value);
                 }
             }
@@ -290,9 +339,11 @@ class FormIt2PDF
             $this->pdf->WriteHTML($css, 1);
             $this->pdf->WriteHTML($html, 2);
 
-            return $this->pdf->Output('', 'S');
+            $output = $this->pdf->Output('', 'S');
+            $this->debug('PDF created (' . strlen($output) . ' bytes)');
+            return $output;
         } catch (MpdfException $e) {
-            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Could not generate the pdf: ' . $e->getMessage(), '', 'PDFResource');
+            $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Could not generate the pdf: ' . $e->getMessage(), '', 'FormIt2PDF');
             return '';
         }
     }

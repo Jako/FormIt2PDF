@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add debug messages to the MODX log, if the pdfDebug property or the debug system setting is enabled
 - Add the multiSeparator system setting, that is the default of the pdfMultiSeparator property
 
 ### Changed

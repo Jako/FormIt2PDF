@@ -110,6 +110,7 @@ class modPDF extends Mpdf
         }
 
         $customFontsFolder = (string)$this->getOption('customFontsFolder', $options, '');
+        $debug = (bool)$this->getOption('debug', $options, false);
 
         // The custom fonts have to be known by mPDF during construction
         if (is_array($customFonts) && $customFonts && $customFontsFolder !== '' && is_dir($customFontsFolder)) {
@@ -117,6 +118,11 @@ class modPDF extends Mpdf
             $fontDefaults = (new FontVariables())->getDefaults();
             $config['fontDir'] = array_merge($configDefaults['fontDir'], [$customFontsFolder]);
             $config['fontdata'] = $customFonts + $fontDefaults['fontdata'];
+            if ($debug) {
+                $this->modx->log(xPDO::LOG_LEVEL_INFO, 'Custom fonts loaded from ' . $customFontsFolder . ': ' . implode(', ', array_keys($customFonts)), '', 'FormIt2PDF');
+            }
+        } elseif ($debug && is_array($customFonts) && $customFonts) {
+            $this->modx->log(xPDO::LOG_LEVEL_WARN, 'Custom fonts are not used, the custom fonts folder is not set or not a directory: "' . $customFontsFolder . '"', '', 'FormIt2PDF');
         }
 
         parent::__construct($config);

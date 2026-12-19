@@ -10,6 +10,7 @@ $_lang['formit2pdf.formit2pdf.pdfAuthor'] = 'Autor der PDF-Datei';
 $_lang['formit2pdf.formit2pdf.pdfCreator'] = 'Ersteller der PDF-Datei';
 $_lang['formit2pdf.formit2pdf.pdfCustomFonts'] = 'JSON-kodiertes Objekt mit benutzerdefinierten Schriftarten, siehe <a href="https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html#example">Fonts</a> in der mPDF-Dokumentation für das Array-Format. Bitte kopieren Sie die Schriftdateien in den Ordner, auf den in der Snippet-Eigenschaft `pdfCustomFontsFolder` oder in der Systemeinstellung `formit2pdf.customFontsFolder` verwiesen wird.';
 $_lang['formit2pdf.formit2pdf.pdfCustomFontsFolder'] = 'Pfad zum Ordner mit den benutzerdefinierten Schriftarten. Wenn der Pfad nicht festgelegt oder verfügbar ist, wird die Snippet-Eigenschaft `pdfCustomFonts` oder die Systemeinstellung `formit2pdf.customFonts` nicht verwendet. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Snippet-Eigenschaft verwendet werden.';
+$_lang['formit2pdf.formit2pdf.pdfDebug'] = 'Schreibt Debug-Meldungen (Optionen, Templates, aufgerufene mPDF-Methoden, Ergebnis) in das MODX-Log. Der Standardwert ist die Systemeinstellung formit2pdf.debug.';
 $_lang['formit2pdf.formit2pdf.pdfDefaultFont'] = 'Standard-Schriftart der generierten PDF-Datei';
 $_lang['formit2pdf.formit2pdf.pdfDefaultFontSize'] = 'Standard-Schriftgröße der generierten PDF-Datei';
 $_lang['formit2pdf.formit2pdf.pdfFilename'] = 'Dateiname der generierten PDF-Datei';
