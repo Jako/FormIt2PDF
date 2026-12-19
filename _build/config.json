@@ -223,6 +223,11 @@
         "value": "[]"
       },
       {
+        "key": "multiSeparator",
+        "area": "pdf",
+        "value": ", "
+      },
+      {
         "key": "author",
         "area": "pdf",
         "value": ""

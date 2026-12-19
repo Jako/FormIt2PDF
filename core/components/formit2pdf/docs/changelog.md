@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.7] - TBA
 
+### Security
+
+- Escape the submitted form values in the default tplFormIt2PDFText chunk, so that submitted HTML is not rendered in the PDF. Custom text chunks need the `:escape` output filter for their placeholders, too
+
+### Added
+
+- Add the multiSeparator system setting, that is the default of the pdfMultiSeparator property
+
 ### Changed
 
 - Only pass the default snippet properties and the set snippet parameters to the hooks

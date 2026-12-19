@@ -26,7 +26,7 @@ $_lang['formit2pdf.formit2pdf.pdfMultiSeparator'] = 'The separator for array val
 $_lang['formit2pdf.formit2pdf.pdfOrientation'] = 'PDF page orientation: P (portrait) or L (landscape). A -P or -L suffix of the page size (i.e. A4-L) overrides this value.';
 $_lang['formit2pdf.formit2pdf.pdfOwnerPassword'] = 'Password for full access and permissions to the generated PDF';
 $_lang['formit2pdf.formit2pdf.pdfPermissions'] = 'JSON-encoded array of permissions granted to the end-user of the PDF file. see <a href="https://mpdf.github.io/reference/mpdf-functions/setprotection.html#parameters">permissions</a> in the mPDF documentation for possible values.';
-$_lang['formit2pdf.formit2pdf.pdfStationery'] = 'Specify an external PDF file to use as a stationery in the generated PDF. The last page of the exernal PDF file will be repeated, when the generated PDF contains more pages than the external PDF file. The {core_path}, {base_path} and {assets_path} placeholders can be used in this property.';
+$_lang['formit2pdf.formit2pdf.pdfStationery'] = 'Specify an external PDF file to use as a stationery in the generated PDF. The last page of the external PDF file will be repeated, when the generated PDF contains more pages than the external PDF file. The {core_path}, {base_path} and {assets_path} placeholders can be used in this property.';
 $_lang['formit2pdf.formit2pdf.pdfStyleTpl'] = 'Template chunk for the PDF style';
 $_lang['formit2pdf.formit2pdf.pdfTextTpl'] = 'Template chunk for the PDF text';
 $_lang['formit2pdf.formit2pdf.pdfTitle'] = 'Title of the PDF file';

@@ -39,6 +39,8 @@ $_lang['setting_formit2pdf.mode'] = 'mPDF-Modus';
 $_lang['setting_formit2pdf.mode_desc'] = 'Mögliche Werte finden Sie auf den Seiten <a href="https://mpdf.github.io/reference/mpdf-functions/mpdf.html#parameters" target="_blank">Modus Parameter</a> und <a href="https://mpdf.github.io/fonts-languages/choosing-a-configuration-v5-x.html" target="_blank">Auswahl einer Konfiguration</a> in der mPDF-Dokumentation.';
 $_lang['setting_formit2pdf.mPDFMethods'] = 'mPDF-Methoden';
 $_lang['setting_formit2pdf.mPDFMethods_desc'] = 'JSON-kodiertes Array von aufrufbaren mPDF-Methodennamen.';
+$_lang['setting_formit2pdf.multiSeparator'] = 'Trennzeichen für Mehrfachwerte';
+$_lang['setting_formit2pdf.multiSeparator_desc'] = 'Das Trennzeichen für Array-Werte, die über Checkboxen/Multiselects gesendet werden. Der Standardwert ist ‘, ’ (Komma und Leerzeichen).';
 $_lang['setting_formit2pdf.orientation'] = 'PDF-Ausrichtung';
 $_lang['setting_formit2pdf.orientation_desc'] = 'PDF-Seitenausrichtung: P (Hochformat) oder L (Querformat). Ein Suffix -P oder -L der Seitengröße (z. B. A4-L) überschreibt diesen Wert.';
 $_lang['setting_formit2pdf.ownerPassword'] = 'PDF-Eigentümer-Passwort';
