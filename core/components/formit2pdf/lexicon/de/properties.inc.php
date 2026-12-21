@@ -27,7 +27,7 @@ $_lang['formit2pdf.formit2pdf.pdfMultiSeparator'] = 'Das Trennzeichen für Array
 $_lang['formit2pdf.formit2pdf.pdfOrientation'] = 'PDF-Seitenausrichtung: P (Hochformat) oder L (Querformat). Ein Suffix -P oder -L der Seitengröße (z. B. A4-L) überschreibt diesen Wert.';
 $_lang['formit2pdf.formit2pdf.pdfOwnerPassword'] = 'Kennwort für den vollen Zugriff und für die Berechtigungen der generierten PDF-Datei';
 $_lang['formit2pdf.formit2pdf.pdfPermissions'] = 'JSON-kodiertes Array von Berechtigungen, die dem Endbenutzer der PDF-Datei gewährt werden. Mögliche Werte finden Sie unter <a href="https://mpdf.github.io/reference/mpdf-functions/setprotection.html#parameters">Berechtigungen</a> in der mPDF-Dokumentation.';
-$_lang['formit2pdf.formit2pdf.pdfStationery'] = 'Geben Sie eine externe PDF-Datei an, die in der generierten PDF-Datei als Briefpapier verwendet werden soll. Die letzte Seite der externen PDF-Datei wird wiederholt, wenn die generierte PDF-Datei mehr Seiten enthält als die externe PDF-Datei. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Eigenschaft verwendet werden.';
+$_lang['formit2pdf.formit2pdf.pdfStationery'] = 'Geben Sie eine externe PDF-Datei an, die als Briefpapier in der generierten PDF-Datei verwendet werden soll. Die letzte Seite der externen PDF-Datei wird wiederholt, wenn die generierte PDF-Datei mehr Seiten als die externe PDF-Datei enthält. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Einstellung verwendet werden.';
 $_lang['formit2pdf.formit2pdf.pdfStyleTpl'] = 'Template Chunk für den PDF-Stil';
 $_lang['formit2pdf.formit2pdf.pdfTextTpl'] = 'Template Chunk für den PDF-Text';
 $_lang['formit2pdf.formit2pdf.pdfTitle'] = 'Titel der PDF-Datei';
