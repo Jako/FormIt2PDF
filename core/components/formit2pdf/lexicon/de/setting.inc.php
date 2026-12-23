@@ -14,7 +14,7 @@ $_lang['setting_formit2pdf.creator_desc'] = 'Ersteller der PDF-Datei.';
 $_lang['setting_formit2pdf.customFonts'] = 'Benutzerdefinierte Schriftarten';
 $_lang['setting_formit2pdf.customFonts_desc'] = 'JSON-kodiertes Objekt mit benutzerdefinierten Schriftarten, siehe <a href="https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html#example">Fonts</a> in der mPDF-Dokumentation für das Array-Format. Bitte kopieren Sie die Schriftdateien in den Ordner, auf den in der Systemeinstellung <code>formit2pdf.customFontsFolder</code> verwiesen wird.';
 $_lang['setting_formit2pdf.customFontsFolder'] = 'Ordner für benutzerdefinierte Schriftarten';
-$_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Pfad zum Ordner mit den benutzerdefinierten Schriftarten. Wenn der Pfad nicht festgelegt oder verfügbar ist, wird "formit2pdf.customFonts" nicht verwendet. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Einstellung verwendet werden.';
+$_lang['setting_formit2pdf.customFontsFolder_desc'] = 'Pfad zum Ordner mit den benutzerdefinierten Schriftarten. Wenn der Pfad nicht festgelegt oder verfügbar ist, wird <code>formit2pdf.customFonts</code> nicht verwendet. Die Platzhalter {core_path}, {base_path} und {assets_path} können in dieser Einstellung verwendet werden.';
 $_lang['setting_formit2pdf.debug'] = 'Debug';
 $_lang['setting_formit2pdf.debug_desc'] = 'Wenn aktiviert, gibt eine Formular-Übermittlung mit dem Request-Parameter mode=html oder mode=css das geparste Template aus, statt das Formular zu versenden, wenn die Anfrage von einem angemeldeten Manager-Benutzer kommt.';
 $_lang['setting_formit2pdf.defaultFont'] = 'PDF-Standardschriftart';
